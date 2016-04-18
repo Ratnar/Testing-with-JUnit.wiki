@@ -8,26 +8,40 @@ Als erstes müssen Sie in ihr bestehendes Java-Projekt eine `junit.jar` in den J
 
 ## 2. Test-Klasse erstellen
 
-Danach muss eine Test-Klasse erstellt werden:
+Bevor Programmcode geschrieben wird, muss erst einmal Test geschrieben werden. Hier beispielhaft `TestEuro`:
 
-`
-import junit.framework.*;
+![](https://raw.githubusercontent.com/Ratnar/Testing-with-JUnit/master/Bilder/eurotestklasse.PNG)
 
-public class EuroTest extends TestCase {
+Für eine Test-Klasse muss `junit.framework.*` importiert werden, auch muss die Klasse von `Testcase` erben. Durch `public void test` werden Test-Funktionen implementiert. In diesen Funktionen können nun mit Hilfe von `assert...` Funktionen Test definiert werden.
 
-	public EuroTest(String name) {
-		super(name);
-	}
+Wenn Sie eine JUnit-Version einbinden welche höher als 3 ist müssen Test anderes implementiert werden. Ab diesen Versionen muss vor jede Test-Version eine `@Test` Annotation und Test-Funktionen der `Assert` Klasse müssen wie folgt aufgerufen werden: `Assert.assert...`.
 
-	public void testAmount() {
-		Euro two = new Euro(2.00);
-		assertTrue(2.00 == two.getAmount());
-	}
+![](https://raw.githubusercontent.com/Ratnar/Testing-with-JUnit/master/Bilder/junit_with_%40test.PNG)
 
-	public static void main(String[] args) {
-		junit.swingui.TestRunner.run(EuroTest.class);
-	}
-}
-`
+Eine vollständige Auflistung aller `assert` Befehle finden Sie [hier](http://junit.sourceforge.net/javadoc/org/junit/Assert.html).
 
-Für eine Test-Klasse muss `junit.framework.*` importiert werden, auch muss die Klasse von `Testcase` erben.
+## 3. Programmcode schreiben
+
+Nach dem Schreiben des Test folgt das implementieren des eigentlichen Programmcodes. Hier beispielhaft `Euro`
+
+![](https://raw.githubusercontent.com/Ratnar/Testing-with-JUnit/master/Bilder/euro_class.PNG)
+
+## 4. Test ausführen
+
+Nach dem Ausführen des Tests gibt es zwei Mögliche Ergebnisse.
+
+1. Test ist ohne Probleme durchgelaufen
+![](https://raw.githubusercontent.com/Ratnar/Testing-with-JUnit/master/Bilder/junit_success.PNG)
+In diesem Fall ist nichts zu tun
+
+2. Test ist fehlgeschlagen
+![](https://raw.githubusercontent.com/Ratnar/Testing-with-JUnit/master/Bilder/junit_failure.PNG)
+Wenn der Test fehlschlägt kann dies zwei Gründe haben:
+* Falsches Ergebnis: Das erwartete Ergebnis stimmt nicht mit dem tatsächlichen Ergebnis überein
+* Fehler: Der Test konnte aufgrund eines Fehler nicht ausgeführt werden
+
+## 5. Erweiterte Möglichkeiten
+
+Ab der JUnit-Version 4 gibt es für JUnit mehr Möglichkeiten alles rund um den Test zu steuern.
+
+--> Bild Tabelle 3 vs 4
